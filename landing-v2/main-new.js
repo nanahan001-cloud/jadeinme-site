@@ -279,36 +279,43 @@ const CONSULT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw73cdMA7vRvjl
       if (sending) return;
       status.hidden = true;
       var nameEl = form.elements.name, phoneEl = form.elements.phone;
-      var name = nameEl.value.trim();
+      // 전화번호만 받는 간단 폼에서는 없는 칸이 있다: 있는 칸만 읽고 검사한다
+      var has = function (n) { return !!form.querySelector('[name="' + n + '"]'); };
+      var hasName = has('name'), hasType = has('type'), hasDays = has('days'), hasTime = has('time'), hasGoal = has('goal');
+      var name = hasName ? nameEl.value.trim() : '전화번호만 신청';
       var phone = normPhone(phoneEl.value);
-      var type = val('type');
-      var days = [].map.call(form.querySelectorAll('input[name="days"]:checked'), function (x) { return x.value; }).join(',');
-      var time = checkedList('time'), goal = checkedList('goal'), teacher = val('teacher') || '추천해 주세요';
-      var consent = form.elements.consent.checked;
+      var type = hasType ? val('type') : '상담';
+      var days = hasDays ? checkedList('days') : '상관없음';
+      var time = hasTime ? checkedList('time') : '유동적인 스케줄';
+      var goal = hasGoal ? checkedList('goal') : '상담 때 확인';
+      var teacher = has('teacher') ? (val('teacher') || '추천해 주세요') : '추천해 주세요';
+      var hasConsent = has('consent');
+      var consent = hasConsent ? form.elements.consent.checked : true;
       var first = null;
       function bad(id, msg, el, focusEl) { setErr(id, msg, el); if (!first) first = focusEl || el; }
 
-      setErr('cf-name-err', '', nameEl); setErr('cf-phone-err', '', phoneEl);
+      setErr('cf-name-err', '', hasName ? nameEl : null); setErr('cf-phone-err', '', phoneEl);
       setErr('cf-type-err', ''); setErr('cf-days-err', ''); setErr('cf-time-err', ''); setErr('cf-goal-err', ''); setErr('cf-consent-err', '');
-      if (!name) bad('cf-name-err', '이름을 알려 주세요.', nameEl);
+      if (hasName && !name) bad('cf-name-err', '이름을 알려 주세요.', nameEl);
       if (!phone) bad('cf-phone-err', '휴대폰 번호 11자리를 확인해 주세요. 예) 01012345678', phoneEl);
-      if (!type) bad('cf-type-err', '상담인지 체험인지 골라 주세요.', null, form.querySelector('input[name="type"]'));
-      if (!days) bad('cf-days-err', '원하는 요일을 골라 주세요.', null, form.querySelector('input[name="days"]'));
-      if (!time) bad('cf-time-err', '운동 가능한 시간대를 골라 주세요.', null, form.querySelector('input[name="time"]'));
-      if (!goal) bad('cf-goal-err', '원하는 것을 골라 주세요.', null, form.querySelector('input[name="goal"]'));
-      if (!consent) bad('cf-consent-err', '개인정보 수집·이용에 동의해 주셔야 신청할 수 있어요.', null, form.elements.consent);
-      var memoText = form.elements.memo.value.trim();
+      if (hasType && !type) bad('cf-type-err', '상담인지 체험인지 골라 주세요.', null, form.querySelector('input[name="type"]'));
+      if (hasDays && !days) bad('cf-days-err', '원하는 요일을 골라 주세요.', null, form.querySelector('input[name="days"]'));
+      if (hasTime && !time) bad('cf-time-err', '운동 가능한 시간대를 골라 주세요.', null, form.querySelector('input[name="time"]'));
+      if (hasGoal && !goal) bad('cf-goal-err', '원하는 것을 골라 주세요.', null, form.querySelector('input[name="goal"]'));
+      if (hasConsent && !consent) bad('cf-consent-err', '개인정보 수집·이용에 동의해 주셔야 신청할 수 있어요.', null, form.elements.consent);
+      var memoText = form.elements.memo ? form.elements.memo.value.trim() : '';
+      var who = hasName ? name : '';
       if (first) { first.focus(); return; }
       /* keep what the visitor typed */
 
       // honeypot: pretend success, send nothing
-      if (form.elements.jim_hp.value) { success(name); return; }
+      if (form.elements.jim_hp.value) { success(who); return; }
 
       var saved = readAttr();
       var eventId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(36).slice(2, 10));
       var payload = {
         name: name, phone: phone, type: type, days: days, time: time, teacher: teacher, goal: goal,
-        memo: memoText, consent: true,
+        memo: memoText, consent: hasConsent ? true : '고지(체크 없음)',
         page: location.href, referrer: d.referrer,
         utm_source: query('utm_source'), utm_medium: query('utm_medium'),
         utm_campaign: query('utm_campaign'), utm_content: query('utm_content'),
@@ -334,7 +341,7 @@ const CONSULT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw73cdMA7vRvjl
       if (!CONSULT_ENDPOINT) {
         if (window.console) console.warn('CONSULT_ENDPOINT is empty; nothing was sent.', payload);
         var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-        if (local) { status.hidden = true; fireLead(payload); success(name); } else fail();
+        if (local) { status.hidden = true; fireLead(payload); success(who); } else fail();
         return;
       }
       var ctrl = window.AbortController ? new AbortController() : null;
@@ -344,7 +351,7 @@ const CONSULT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw73cdMA7vRvjl
         method: 'POST', mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
-      }).then(function () { clearTimeout(timer); status.hidden = true; fireLead(payload); success(name); }, function () { clearTimeout(timer); fail(); });
+      }).then(function () { clearTimeout(timer); status.hidden = true; fireLead(payload); success(who); }, function () { clearTimeout(timer); fail(); });
     });
   }
 })();
