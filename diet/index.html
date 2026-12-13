@@ -183,9 +183,10 @@ b,strong{font-weight:inherit}
 .ba3 img,.ba-long{width:100%;height:auto;border-radius:14px}
 .ba-long{max-width:560px}
 @media (max-width:760px){.ba3{grid-template-columns:1fr}}
-.m6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.m6{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);gap:14px 6px;align-items:center}
+.m6 .arr svg{width:28px;height:28px;display:block}
 .m6 img{width:100%;height:auto;border-radius:12px}
-@media (max-width:760px){.m6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.m6{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);gap:8px 2px}.m6 .arr svg{width:16px;height:16px}}
 </style>
 
 <div class="band pink">
@@ -261,7 +262,7 @@ b,strong{font-weight:inherit}
         <img src="ba6w.jpg" width="900" height="709" alt="14일의 변화 비포 애프터" loading="lazy">
       </div>
       <h3 style="margin-top:40px">4개월간의 변화</h3>
-      <div class="m6"><img src="m1.jpg" width="640" height="480" alt="4개월간의 변화 1" loading="lazy"><img src="m2.jpg" width="640" height="480" alt="4개월간의 변화 2" loading="lazy"><img src="m3.jpg" width="640" height="480" alt="4개월간의 변화 3" loading="lazy"><img src="m4.jpg" width="640" height="480" alt="4개월간의 변화 4" loading="lazy"><img src="m5.jpg" width="640" height="480" alt="4개월간의 변화 5" loading="lazy"><img src="m6.jpg" width="640" height="480" alt="4개월간의 변화 6" loading="lazy"></div>
+      <div class="m6"><img src="m1.jpg" width="640" height="480" alt="4개월간의 변화 1" loading="lazy"><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#e0679a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><img src="m2.jpg" width="640" height="480" alt="4개월간의 변화 2" loading="lazy"><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#e0679a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><img src="m3.jpg" width="640" height="480" alt="4개월간의 변화 3" loading="lazy"><img src="m4.jpg" width="640" height="480" alt="4개월간의 변화 4" loading="lazy"><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#e0679a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><img src="m5.jpg" width="640" height="480" alt="4개월간의 변화 5" loading="lazy"><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="#e0679a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><img src="m6.jpg" width="640" height="480" alt="4개월간의 변화 6" loading="lazy"></div>
     </div>
 
     <div class="qhead"><h3>참지 않았는데, 멈춰졌어요</h3><img class="peek" src="p1.png" alt="" width="40" height="40"></div>
