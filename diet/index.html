@@ -179,6 +179,10 @@ b,strong{font-weight:inherit}
 @media (max-width:620px){.scale-row{flex-direction:column;align-items:flex-start;gap:24px}}
 .kgbg{position:relative;isolation:isolate;padding:56px 0}
 .kgbg::before{content:"kg";position:absolute;left:-10px;top:50%;transform:translateY(-50%);z-index:-1;font-size:clamp(180px,26vw,320px);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--ink);opacity:.06;pointer-events:none}
+.ba3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ba3 img,.ba-long{width:100%;height:auto;border-radius:14px}
+.ba-long{max-width:560px}
+@media (max-width:760px){.ba3{grid-template-columns:1fr}}
 </style>
 
 <div class="band pink">
@@ -248,13 +252,13 @@ b,strong{font-weight:inherit}
     </div>
     <div class="full stack">
       <h3>코칭 14일차의 변화</h3>
-      <div class="photos">
-        <div class="ph">비포·애프터 사진 ①</div>
-        <div class="ph">비포·애프터 사진 ②<br><small>4개월이 지난 후의 변화 사진</small></div>
-        <div class="ph">비포·애프터 사진 ③</div>
-        <div class="ph">비포·애프터 사진 ④</div>
+      <div class="ba3">
+        <img src="ba4w.jpg" width="900" height="643" alt="14일의 변화 비포 애프터" loading="lazy">
+        <img src="ba5w.jpg" width="900" height="708" alt="14일의 변화 비포 애프터" loading="lazy">
+        <img src="ba6w.jpg" width="900" height="709" alt="14일의 변화 비포 애프터" loading="lazy">
       </div>
-      <span class="todo" style="align-self:flex-start">사진은 원장님 확인 후 넣기</span>
+      <h3 style="margin-top:40px">4개월이 지난 후의 변화</h3>
+      <img class="ba-long" src="ba7w.jpg" width="900" height="606" alt="4개월이 지난 후의 변화 사진" loading="lazy">
     </div>
 
     <div class="qhead"><h3>참지 않았는데, 멈춰졌어요</h3><img class="peek" src="p1.png" alt="" width="40" height="40"></div>
