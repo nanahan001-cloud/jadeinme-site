@@ -238,6 +238,9 @@ body{padding-top:60px}
 @keyframes pulse{0%,100%{transform:translate(0,0)}50%{transform:translate(-2px,-2px)}}
 @media (prefers-reduced-motion:reduce){.hero-cta .btn,.cta .btn{animation:none}}
 .bar span{font-size:16px}
+.bar .cd{display:flex;flex-direction:column;line-height:1.2}
+.bar .cd small{font-size:13px;opacity:.8}
+.cdt{display:flex;align-items:flex-start;gap:6px;margin-top:2px}.cdt i{display:flex;flex-direction:column;align-items:center;font-style:normal;min-width:2ch}.cdt b{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--pink);line-height:1.1}.cdt em{font-style:normal;font-size:10px;opacity:.7;letter-spacing:.03em}.cdt u{text-decoration:none;font-size:22px;opacity:.5;line-height:1.1}
 .site-top .go{padding:7px 14px}
 .plan{display:flex;flex-direction:column}
 .plan .name{order:0}.plan .was{order:1}.plan .amt{order:2}
@@ -518,4 +521,11 @@ h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',funct
   </div>
 </div>
 
-<div class="bar"><span>1월 15일 모집 마감</span><a href="#apply">신청하기</a></div>
+<div class="bar"><span class="cd"><small>1월 15일 모집 마감까지</small><span class="cdt" id="cd"><i><b>0</b><em>days</em></i><u>:</u><i><b>00</b><em>hours</em></i><u>:</u><i><b>00</b><em>minutes</em></i><u>:</u><i><b>00</b><em>seconds</em></i></span></span><a href="#apply">신청하기</a></div>
+<script>
+(function(){var end=new Date('2027-01-15T23:59:59+09:00').getTime(),el=document.getElementById('cd');
+function p(n){return (n<10?'0':'')+n}
+function t(){var d=Math.max(0,end-Date.now()),s=Math.floor(d/1000),D=Math.floor(s/86400);s%=86400;
+var v=[D,p(Math.floor(s/3600)),p(Math.floor(s%3600/60)),p(s%60)],b=el.querySelectorAll('b');for(var i=0;i<4;i++)b[i].textContent=v[i];}
+t();setInterval(t,1000);})();
+</script>
