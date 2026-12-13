@@ -200,10 +200,14 @@ b,strong{font-weight:inherit}
 .cat-side.leap img{width:min(460px,90vw)}
 .cat-run{display:flex;justify-content:flex-end;margin-top:24px}
 .cat-run img{width:min(520px,92vw)}
+.hero-in{position:relative}
+.hero-in .cat-hero.sit{position:absolute;right:16px;bottom:0;margin:0;grid-column:auto}
+.hero-in .cat-hero.sit img{width:clamp(110px,34vw,320px);margin:0;display:block}
+@media(min-width:900px){.hero-in .cat-hero.sit{right:8%}}
 </style>
 
 <div class="band pink">
-  <div class="in">
+  <div class="in hero-in">
     <div class="full stack">
       <span class="eyebrow">12주 영원히 날씬할 온라인 그룹 코칭</span>
       <h1>살을 빼는 사람이 아니라<br>날씬한 사람으로 존재하기</h1>
