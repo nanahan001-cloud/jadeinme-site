@@ -127,6 +127,9 @@ dl{gap:18px 32px}
 .g-doing{color:#cfc6d1;text-decoration:line-through;text-decoration-thickness:.06em;text-decoration-color:#e0679a}
 .g-being{color:var(--ink)}
 .mid{grid-column:1/-1;max-width:46em}
+.cols>div:has(>.num){position:relative;padding-top:90px}
+.num{position:absolute;top:-20px;left:-8px;z-index:0;font-size:clamp(170px,22vw,240px);font-weight:700;line-height:1;letter-spacing:-.05em;color:var(--pink);opacity:.55;pointer-events:none}
+.cols>div:has(>.num)>*:not(.num){position:relative;z-index:1}
 </style>
 
 <div class="band pink">
@@ -181,9 +184,9 @@ dl{gap:18px 32px}
   <div class="in">
     <div class="full head"><span class="kicker">Change</span><h2>12주 동안 당신에게 생기는 변화</h2></div>
     <div class="cols">
-      <div><span class="num">①</span><h3>단발성 다이어트가 아닌, 평생 날씬하고 아름다운 여자로서의 삶</h3><p>금지 목록을 버티는 대신, 좋은 음식을 고르고 내 몸의 신호를 듣는 습관을 만들어요. 몸이 진짜 원하는 걸 먹으니 몸은 자연스럽게 가벼워지고, 억지로 붙잡지 않아도 그대로 유지돼요.</p></div>
-      <div><span class="num">②</span><h3>마른 인형이 아닌, 활력 있는 여자</h3><p>숫자를 줄이는 게 목표가 아니에요. 내 몸을 즐기고, 꾸미고, 드러내는 기쁨. 여성성을 숨기지 않고 마음껏 표현하는 생기 있는 삶이에요.</p></div>
-      <div><span class="num">③</span><h3>상처가 나의 힘이 되는 삶</h3><p>놀림받았던 기억, 거울 앞에서 울었던 날, 나를 미워했던 시간. 그 기억을 지우는 게 아니라, 나만의 이야기이자 강점으로 바꿔요. 가장 아팠던 곳이 가장 빛나는 곳이 돼요.</p></div>
+      <div><span class="num">1</span><h3>단발성 다이어트가 아닌, 평생 날씬하고 아름다운 여자로서의 삶</h3><p>금지 목록을 버티는 대신, 좋은 음식을 고르고 내 몸의 신호를 듣는 습관을 만들어요. 몸이 진짜 원하는 걸 먹으니 몸은 자연스럽게 가벼워지고, 억지로 붙잡지 않아도 그대로 유지돼요.</p></div>
+      <div><span class="num">2</span><h3>마른 인형이 아닌, 활력 있는 여자</h3><p>숫자를 줄이는 게 목표가 아니에요. 내 몸을 즐기고, 꾸미고, 드러내는 기쁨. 여성성을 숨기지 않고 마음껏 표현하는 생기 있는 삶이에요.</p></div>
+      <div><span class="num">3</span><h3>상처가 나의 힘이 되는 삶</h3><p>놀림받았던 기억, 거울 앞에서 울었던 날, 나를 미워했던 시간. 그 기억을 지우는 게 아니라, 나만의 이야기이자 강점으로 바꿔요. 가장 아팠던 곳이 가장 빛나는 곳이 돼요.</p></div>
     </div>
   </div>
 </div>
