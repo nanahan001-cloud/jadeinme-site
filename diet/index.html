@@ -131,6 +131,11 @@ dl{gap:18px 32px}
 .num{position:absolute;top:-20px;left:-8px;z-index:0;font-size:clamp(170px,22vw,240px);font-weight:700;line-height:1;letter-spacing:-.05em;color:var(--pink);opacity:.55;pointer-events:none}
 .cols>div:has(>.num)>*:not(.num){position:relative;z-index:1}
 .cat-hero img{width:72%;max-width:700px;margin:-4% auto -7%}
+.duo>div{position:relative;isolation:isolate}
+.duo .off{color:var(--ink);border-top-color:var(--ink)}
+.duo>div::before{position:absolute;right:0;top:-10px;z-index:-1;font-size:clamp(150px,20vw,220px);font-weight:700;line-height:1;color:var(--ink);opacity:.08;pointer-events:none}
+.duo .off::before{content:"X"}
+.duo>div:not(.off)::before{content:"O"}
 </style>
 
 <div class="band pink">
