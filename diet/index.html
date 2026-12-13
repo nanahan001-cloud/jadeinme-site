@@ -205,8 +205,50 @@ b,strong{font-weight:inherit}
 .hero-in .cat-hero.sit img{width:clamp(110px,34vw,320px);margin:0;display:block}
 @media(min-width:900px){.hero-in .cat-hero.sit{right:8%}}
 .cat-end{align-self:end;justify-self:center}
-.cat-end img{width:min(340px,70vw);display:block}
+.cat-end img{width:min(480px,88vw);display:block}
+.plan .amt{font-size:clamp(52px,9vw,80px);line-height:1.1;letter-spacing:-.02em}
+.cols.curr>.phase>.ph-head{position:sticky;top:20px;align-self:start;z-index:2}
+@media (max-width:760px){.cols.curr>.phase>.ph-head{top:0;background:var(--white);padding:12px 0}}
+.site-top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-top .row{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:20px}
+.site-top .brand{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto}
+.site-top nav{display:flex;gap:22px}
+.site-top nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.site-top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.site-top .go{background:var(--ink);color:var(--white);font-weight:700;font-size:14px;padding:9px 16px;text-decoration:none;white-space:nowrap}
+.site-top .tog{display:none;background:none;border:1px solid var(--ink);color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 12px;cursor:pointer}
+html{scroll-padding-top:64px}
+@media (max-width:900px){
+ .site-top .row{padding:0 16px;height:56px;gap:10px}
+ .site-top .tog{display:inline-block}
+ .site-top nav{display:none;position:absolute;left:0;right:0;top:56px;background:var(--white);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:6px 0}
+ .site-top nav a{padding:14px 20px;font-size:17px}
+ .site-top.open nav{display:flex}
+}
+.cols.curr>.phase>.ph-head{top:84px}
+@media (max-width:760px){.cols.curr>.phase>.ph-head{top:56px}}
 </style>
+
+<header class="site-top" id="top">
+  <div class="row">
+    <a class="brand" href="#top">영원히 날씬한 12주</a>
+    <nav id="site-nav" aria-label="메뉴">
+      <a href="#being">소개</a>
+      <a href="#stories">후기</a>
+      <a href="#together">함께하는 것</a>
+      <a href="#curriculum">커리큘럼</a>
+      <a href="#coach">코치</a>
+      <a href="#price">참가비</a>
+    </nav>
+    <a class="go" href="#apply">신청하기</a>
+    <button class="tog" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+  </div>
+</header>
+<script>
+(function(){var h=document.querySelector('.site-top'),b=h.querySelector('.tog');
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'닫기':'메뉴';});
+h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='메뉴';});});})();
+</script>
 
 <div class="band pink">
   <div class="in hero-in">
@@ -223,7 +265,7 @@ b,strong{font-weight:inherit}
   </div>
 </div>
 
-<div class="band white">
+<div id="being" class="band white">
   <div class="in">
     <div class="left stack">
       <span class="kicker">Being</span><h2>평생 다이어트 중이었던 당신에게</h2>
@@ -267,7 +309,7 @@ b,strong{font-weight:inherit}
   </div>
 </div>
 
-<div class="band paper">
+<div id="stories" class="band paper">
   <div class="in">
     <div class="full stack">
       <span class="kicker">Stories</span><h2>먼저 걸어간 분들의 이야기</h2>
@@ -320,7 +362,7 @@ b,strong{font-weight:inherit}
   </div>
 </div>
 
-<div class="band lilac">
+<div id="together" class="band lilac">
   <div class="in">
     <div class="full head"><span class="kicker">Together</span><h2>12주 동안 함께하는 것</h2></div>
     <div class="cols">
@@ -335,7 +377,7 @@ b,strong{font-weight:inherit}
   </div>
 </div>
 
-<div class="band white">
+<div id="curriculum" class="band white">
   <div class="in">
     <div class="full head"><span class="kicker">Curriculum</span><h2>12주 커리큘럼</h2></div>
     <p class="callout kgbg">이 코칭에서 성공의 기준은 체중계 숫자가 아니에요. <b>내가 만들어낸 습관</b>이에요. 숫자는 그 습관을 따라와요.</p>
@@ -350,7 +392,7 @@ b,strong{font-weight:inherit}
   </div>
 </div>
 
-<div class="band paper">
+<div id="coach" class="band paper">
   <div class="in">
     <div class="full head"><span class="kicker">Coach</span><h2>코치 소개</h2></div>
     <div class="cols">
@@ -390,7 +432,7 @@ b,strong{font-weight:inherit}
   </div>
 </div>
 
-<div class="band paper">
+<div id="how" class="band paper">
   <div class="in">
     <div class="left stack">
       <span class="kicker">How</span><h2>진행 방식</h2>
@@ -405,7 +447,7 @@ b,strong{font-weight:inherit}
   </div>
 </div>
 
-<div class="band lilac">
+<div id="price" class="band lilac">
   <div class="in">
     <div class="full head"><span class="kicker">Price</span><h2>참가비</h2></div>
     <div class="price">
