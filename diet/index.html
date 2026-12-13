@@ -240,6 +240,11 @@ body{padding-top:60px}
 .plan .name{order:0}.plan .was{order:1}.plan .amt{order:2}
 .plan .was{font-size:16px;opacity:1;margin-top:10px}
 .plan .was s{display:block;font-size:clamp(34px,6vw,52px);font-weight:500;line-height:1.15;opacity:.55;text-decoration-thickness:4px;text-decoration-color:#e0457b;margin-top:2px}
+.kgbg::before{content:none}
+.kgbg{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.kgbg p{margin:0;max-width:30em}
+.kgbg .flower{flex:0 0 auto;width:clamp(140px,22vw,260px);height:auto}
+@media (max-width:620px){.kgbg{flex-direction:column;align-items:flex-start}.kgbg .flower{align-self:center;width:min(220px,60vw)}}
 </style>
 
 <header class="site-top" id="top">
@@ -393,7 +398,7 @@ h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',funct
 <div id="curriculum" class="band white">
   <div class="in">
     <div class="full head"><span class="kicker">Curriculum</span><h2>12주 커리큘럼</h2></div>
-    <p class="callout kgbg">이 코칭에서 성공의 기준은 체중계 숫자가 아니에요. <b>내가 만들어낸 습관</b>이에요. 숫자는 그 습관을 따라와요.</p>
+    <div class="callout kgbg"><p>이 코칭에서 성공의 기준은 체중계 숫자가 아니에요. <b>내가 만들어낸 습관</b>이에요. 숫자는 그 습관을 따라와요.</p><img class="flower" src="flower.png" width="520" height="520" alt="활짝 핀 검은 작약"></div>
     <div class="cols curr">
       <div class="phase"><div class="ph-head"><h3>1~4주차 | 뿌리 바꾸기</h3>
         <p class="sub">몸과 음식에 대한 잘못된 믿음을 바로잡고, 나를 사랑하는 법을 배워요</p></div><div class="weeks"><div class="wk"><span class="no">1주차</span><span class="t">내가 원하는 삶과 장애물 마주하기</span><span class="d">내가 진짜 원하는 삶이 무엇인지, 지금까지 무엇이 나를 막아왔는지 선명하게 그려요.</span></div><div class="wk"><span class="no">2주차</span><span class="t">나의 다이어트 이력서 점검하기</span><span class="d">지금까지의 다이어트를 돌아보며 알아차려요. 음식과 나를 대해온 방식이 얼마나 나를 몰아붙이는 방식이었는지.</span></div><div class="wk"><span class="no">3주차</span><span class="t">세상이 정한 건강식이 아닌, 나에게 맞는 음식</span><span class="d">에너지 저널로 내 몸이 어떤 음식에 어떻게 반응하는지 기록해요. 식단은 '빼기'가 아니라 <b>'더하기'</b>부터 해요. 기본 끼니를 챙기고, 신선한 음식을 하나씩 더해요.</span></div><div class="wk"><span class="no">4주차</span><span class="t">나의 여성성 탐색하기 · 받는 연습</span><span class="d">여자인 나를 있는 그대로 받아들이고, 사랑과 돌봄을 편안하게 받는 연습을 해요. <b>예뻐져도, 여성스러워져도 나는 안전하다</b>는 감각을 몸에 새겨요.</span></div></div></div>
