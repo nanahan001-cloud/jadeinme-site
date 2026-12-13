@@ -133,9 +133,9 @@ dl{gap:18px 32px}
 .cat-hero img{width:72%;max-width:700px;margin:-4% auto -7%}
 .duo>div{position:relative;isolation:isolate}
 .duo .off{color:var(--ink);border-top-color:var(--ink)}
-.duo>div::before{position:absolute;right:0;top:-10px;z-index:-1;font-size:clamp(150px,20vw,220px);font-weight:700;line-height:1;color:var(--ink);opacity:.08;pointer-events:none}
-.duo .off::before{content:"X"}
-.duo>div:not(.off)::before{content:"O"}
+.food .duo>div::before{position:absolute;right:0;top:-10px;z-index:-1;font-size:clamp(150px,20vw,220px);font-weight:700;line-height:1;color:var(--ink);opacity:.08;pointer-events:none}
+.food .duo .off::before{content:"X"}
+.food .duo>div:not(.off)::before{content:"O"}
 .cols.curr{grid-template-columns:1fr;gap:88px}
 .cols.curr>.phase{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:48px;align-items:start}
 .ph-head h3{font-size:clamp(22px,2.6vw,28px);line-height:1.4}
@@ -157,6 +157,12 @@ blockquote{padding:14px 20px;background:#f3eef5;border-radius:4px 20px 20px 20px
 blockquote::before{content:none}
 blockquote p{font-size:16.5px;line-height:1.8}
 .qhead{margin-top:40px}
+/* 줄 없이 여백·그리드 묶음 (12/13) */
+.duo>div,.duo .off{border-top:0;padding-top:0}
+.case{border:0;padding:0}
+.who li{border-top:0;padding-top:0}
+.who{gap:48px 40px}
+.wk{border-top:0}
 </style>
 
 <div class="band pink">
