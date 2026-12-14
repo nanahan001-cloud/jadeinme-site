@@ -74,7 +74,7 @@
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a || a.closest('#consult-form')) return;
     var h = a.getAttribute('href') || '';
-    if (h.indexOf('#consult-form') > -1 || h.indexOf('#booking') > -1 || h.indexOf('booking.naver.com') > -1 || h === '#apply') send('cta', txt(a));
+    if (h.indexOf('#consult-form') > -1 || h.indexOf('#booking') > -1 || h.indexOf('booking.naver.com') > -1 || h === '#apply' || h.indexOf('forms.gle') > -1 || h.indexOf('docs.google.com/forms') > -1) send('cta', txt(a));
   }, true);
 
   // 메뉴 클릭: 상단 메뉴·하단 링크·접기(자세히 보기/FAQ) 열기
