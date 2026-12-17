@@ -260,6 +260,9 @@ body{padding-top:60px}
 .num{display:flex;align-items:center;justify-content:center;top:0;bottom:0;left:0;right:0;transform:none;line-height:1;padding-bottom:.12em}
 .ph-head h3{font-size:clamp(30px,4.4vw,44px);line-height:1.25}
 .ph-head .sub{font-size:19px}
+.kakao-btn{display:block;text-align:center;background:#DFEF87;color:var(--ink);font-size:clamp(22px,3vw,26px);padding:22px 28px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.free-h{font-size:clamp(40px,7vw,64px)}
+.free-days h3{font-size:clamp(26px,4vw,34px)}
 </style>
 
 <header class="site-top" id="top">
@@ -267,6 +270,7 @@ body{padding-top:60px}
     <a class="brand" href="#top">영원히 날씬한 12주</a>
     <nav id="site-nav" aria-label="메뉴">
       <a href="#being">소개</a>
+      <a href="#free">무료 강의</a>
       <a href="#stories">후기</a>
       <a href="#together">함께하는 것</a>
       <a href="#curriculum">커리큘럼</a>
@@ -339,6 +343,18 @@ h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',funct
       <div><span class="num">2</span><h3>마른 인형이 아닌, 활력 있는 여자</h3><p>숫자를 줄이는 게 목표가 아니에요. 내 몸을 즐기고, 꾸미고, 드러내는 기쁨. 여성성을 숨기지 않고 마음껏 표현하는 생기 있는 삶이에요.</p></div>
       <div><span class="num">3</span><h3>상처가 나의 힘이 되는 삶</h3><p>놀림받았던 기억, 거울 앞에서 울었던 날, 나를 미워했던 시간. 그 기억을 지우는 게 아니라, 나만의 이야기이자 강점으로 바꿔요. 가장 아팠던 곳이 가장 빛나는 곳이 돼요.</p></div>
     </div>
+  </div>
+</div>
+
+<div id="free" class="band pink">
+  <div class="in">
+    <div class="full head"><span class="kicker">Free Class</span><h2 class="free-h">무료 강의</h2></div>
+    <p class="full lead">12주 코칭이 궁금하다면 무료 강의에서 먼저 만나요.</p>
+    <div class="duo free-days">
+      <div><h3>12월 22일 (화)</h3><p class="dim">시간 안내 예정</p></div>
+      <div><h3>1월 5일 (화)</h3><p class="dim">시간 안내 예정</p></div>
+    </div>
+    <div class="full"><a class="btn kakao-btn" id="kakao-go" href="https://open.kakao.com/o/gwrhSH1i" target="_blank" rel="noopener">무료 강의 카톡방 입장하기 →</a></div>
   </div>
 </div>
 
@@ -515,7 +531,6 @@ h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',funct
       <h2>새해 첫 주, 다이어트를 '결심'하는 대신 날씬한 나로 '시작'해요.</h2>
       <p><b>⏰ 1월 15일(금) 모집 마감</b><br>이번 기수 가격(3개월 200만 원)은 <b>이번 기수에만</b> 적용돼요.</p>
       <a class="btn" href="https://forms.gle/EvDr95RB78hBGXHf9" target="_blank" rel="noopener" id="apply">지금 신청하기</a>
-      <span class="todo">신청 연결 확정 필요</span>
     </div>
     <div class="right cat-end"><img src="p5.png" width="640" height="640" alt="뒤돌아 어깨 너머로 바라보는 검은 고양이"></div>
   </div>
