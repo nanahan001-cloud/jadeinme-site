@@ -36,7 +36,7 @@ button:hover{background:#6D4C9E}button:disabled{opacity:.6;cursor:default}
 </form>
 <section class="card" id="done" hidden tabindex="-1"><h2>신청이 완료됐어요</h2><p>남겨주신 연락처로 전송해드립니다.</p></section>
 </main><script>
-const SHEET_URL='https://script.google.com/macros/s/AKfycbw73cdMA7vRvjlFv9mr1z9Ur-K0nQRm-1gK5OmuapXnN8C3F3xSW9kqMtnOGsfYMPb1dQ/exec';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbz7OKNw73-qGbepiCwxfGbzum_6RgcorYC1HsKZ9s5CRWA_SBFOdbLFQu_e_LT1cYj-ZA/exec';
 const f=document.getElementById('form'),el=n=>f.elements[n],btn=f.querySelector('button');
 el('phone').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4)});
 function chk(n,ok,m){const i=el(n);i.setAttribute('aria-invalid',!ok);(n==='agree'?document.getElementById('ae'):i.nextElementSibling).textContent=ok?'':m;if(!ok&&!chk.first)chk.first=i;return ok}
@@ -46,7 +46,7 @@ chk('name',v.name.length>0,'이름을 적어주세요.');chk('phone',/^01\d-\d{3
 if(chk.first){chk.first.focus();return}
 btn.disabled=true;btn.textContent='보내는 중';
 try{if(!el('website').value){const q=k=>(new URLSearchParams(location.search).get(k)||'').slice(0,100),c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
-const r=await fetch(SHEET_URL,{method:'POST',signal:c.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:v.name,phone:v.phone,type:'유료강의',days:'',time:'',teacher:'',goal:'영날코칭 유료강의',memo:'메일: '+v.email,consent:true,page:location.origin+location.pathname,referrer:'',utm_source:q('utm_source'),utm_medium:q('utm_medium'),utm_campaign:q('utm_campaign'),utm_content:q('utm_content'),submittedAt:new Date().toISOString(),event_id:crypto.randomUUID()})});clearTimeout(t);if(!r.ok||!(await r.json()).ok)throw 0}
+const r=await fetch(SHEET_URL,{method:'POST',signal:c.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:v.name,phone:v.phone,email:v.email,agreed:true,source:q('utm_source')})});clearTimeout(t);if(!r.ok||!(await r.json()).ok)throw 0}
 f.hidden=true;const d=document.getElementById('done');d.hidden=false;d.focus()}
 catch(_){fe.textContent='신청이 저장되지 않았어요. 잠시 뒤 다시 눌러주세요.';btn.disabled=false;btn.textContent='신청하기'}});
 </script></body></html>
