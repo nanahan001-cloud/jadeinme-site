@@ -8,8 +8,7 @@
   var GROUPS = [
     ['kakao', '카톡 후기'],
     ['naver', '네이버 후기'],
-    ['change', '변화 기록'],
-    ['gift', '선물·편지']
+    ['change', '변화 기록']
   ];
 
   function $(id) { return document.getElementById(id); }
